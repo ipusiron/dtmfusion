@@ -26,8 +26,13 @@
   }
   $('theme').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; translate(); save(); });
   $('language').addEventListener('click', () => { language = language === 'ja' ? 'en' : 'ja'; translate(); save(); });
-  $('help').addEventListener('click', () => $('help-dialog').showModal());
+  $('help').addEventListener('click', () => {
+    const dialog = $('help-dialog');
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
   $('close-help').addEventListener('click', () => $('help-dialog').close());
+  $('help-dialog').addEventListener('close', () => $('help').focus());
 
   function node(tag, text, className) {
     const el = document.createElement(tag);
