@@ -13,6 +13,11 @@ test('D CSP, classic scripts, semantics and no inline handlers', () => {
   assert.doesNotMatch(html, /\sstyle=|\son\w+=|type="module"|frame-ancestors/);
   assert.match(html, /<dialog /); assert.match(html, /<noscript>/);
 });
+test('Help opens at the heading and returns focus to the trigger', () => {
+  assert.match(read('index.html'), /<h2 id="help-title" tabindex="-1" autofocus/);
+  assert.match(read('app.js'), /dialog\.showModal\(\);\s*dialog\.scrollTop = 0;/);
+  assert.match(read('app.js'), /'close', \(\) => \$\('help'\)\.focus\(\)/);
+});
 test('D dictionaries have identical keys and all HTML keys exist', () => {
   const m = require('../messages.js');
   assert.deepEqual(Object.keys(m.ja).sort(), Object.keys(m.en).sort());
